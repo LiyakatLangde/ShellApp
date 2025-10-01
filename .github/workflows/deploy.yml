@@ -19,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Install and build dashboard
         working-directory: ./dashboard
@@ -28,7 +27,7 @@ jobs:
           # Project Pages path: /<repo>/dashboard/
           PUBLIC_PATH: /${{ github.event.repository.name }}/dashboard/
         run: |
-          npm ci
+          npm install
           npm run build
 
       - name: Install and build shell-app
@@ -41,7 +40,7 @@ jobs:
           REMOTE_DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/dashboard/remoteEntry.js
           USE_HASH_ROUTER: 'true'
         run: |
-          npm ci
+          npm install
           npm run build
 
       - name: Prepare deploy folder
